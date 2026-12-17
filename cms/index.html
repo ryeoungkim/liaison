@@ -13,60 +13,28 @@
 <title>CMSの仕組み</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&family=Noto+Sans+JP:wght@400;500;600;700;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap">
 <style>
 :root{
-  --ground:#EDEDEB;
+  color-scheme:light;
+  --ground:#FFFFFF;
   --surface:#FFFFFF;
-  --surface-2:#F7F7F5;
-  --ink:#37352F;
-  --ink-2:#6B6B6B;
-  --ink-3:#9B9A97;
-  --rule:#EBEBEA;
-  --rule-strong:#DEDEDC;
-  --primary:#0F7B6C;
-  --primary-deep:#0B5A4F;
-  --primary-wash:#E6F4F1;
-  --primary-border:#C3E0DA;
-  --cover-grad:linear-gradient(150deg,#FFFFFF 0%,#F2F8F6 55%,#E6F4F1 100%);
+  --surface-2:#F9F8EE;
+  --ink:#1D1C10;
+  --ink-2:#5B5947;
+  --ink-3:#77745C;
+  --rule:#E6E3D0;
+  --rule-strong:#DCD9C4;
+  --primary:#766B12;
+  --primary-deep:#544C08;
+  --primary-wash:#F5F3E4;
+  --primary-border:#D9D3A6;
+  --cover-grad:#BCAC32;
   --radius:10px;
-  --font:"Inter","Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif;
+  --font:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif;
   --wrap:840px;
   --wide:1080px;
 }
-@media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]){
-    --ground:#191918;
-    --surface:#232322;
-    --surface-2:#2C2C2A;
-    --ink:#EDEDEB;
-    --ink-2:#ADACA8;
-    --ink-3:#8A8985;
-    --rule:#353533;
-    --rule-strong:#454542;
-    --primary:#4FBFA9;
-    --primary-deep:#BDEBE1;
-    --primary-wash:#12332E;
-    --primary-border:#245248;
-    --cover-grad:linear-gradient(150deg,#232322 0%,#1E2E2B 55%,#12332E 100%);
-  }
-}
-:root[data-theme="dark"]{
-  --ground:#191918;
-  --surface:#232322;
-  --surface-2:#2C2C2A;
-  --ink:#EDEDEB;
-  --ink-2:#ADACA8;
-  --ink-3:#8A8985;
-  --rule:#353533;
-  --rule-strong:#454542;
-  --primary:#4FBFA9;
-  --primary-deep:#BDEBE1;
-  --primary-wash:#12332E;
-  --primary-border:#245248;
-  --cover-grad:linear-gradient(150deg,#232322 0%,#1E2E2B 55%,#12332E 100%);
-}
-
 *{box-sizing:border-box}
 body{
   margin:0;background:var(--ground);color:var(--ink);
@@ -78,25 +46,22 @@ body{
 
 /* ---------- cover ---------- */
 .cover{background:var(--cover-grad);border-bottom:1px solid var(--rule);padding:76px 0 68px}
-.brand{display:flex;align-items:center;gap:12px;margin-bottom:44px}
-.brand .mark{
-  width:44px;height:44px;border-radius:var(--radius);background:var(--primary);
-  color:#fff;font-size:21px;font-weight:700;letter-spacing:.02em;
-  display:flex;align-items:center;justify-content:center;flex:none;
-}
-.brand span{font-size:15px;font-weight:600;color:var(--ink-2)}
+.site{background:#fff}
+.site .wrap{display:flex;align-items:center;min-height:76px}
+.site a{display:flex;align-items:center;min-height:44px}
+.site img{width:176px;height:auto;display:block}
 .cover h1{
   font-size:clamp(34px,5.6vw,54px);font-weight:900;letter-spacing:-.02em;
   line-height:1.28;margin:0 0 16px;text-wrap:balance;
 }
-.cover h1 em{font-style:normal;color:var(--primary)}
+.cover{position:relative;overflow:hidden}
+.cover .wrap{position:relative;z-index:1}
+.cover .bg{position:absolute;right:-7vw;top:-9vw;width:min(52vw,760px);height:auto}
 .cover-sub{
   font-size:clamp(17px,2.2vw,20px);font-weight:600;color:var(--ink);
   margin:0 0 26px;max-width:34em;line-height:1.65;
 }
-.cover-lead{font-size:16px;color:var(--ink-2);margin:0 0 44px;max-width:62ch;line-height:1.9}
-.cover-meta{display:flex;flex-wrap:wrap;gap:14px 40px;font-size:14px;color:var(--ink-2)}
-.cover-meta b{display:block;font-size:11.5px;font-weight:600;color:var(--ink-3);margin-bottom:2px;letter-spacing:.04em}
+.cover-lead{font-size:16px;font-weight:500;color:var(--ink);margin:0;max-width:62ch;line-height:1.9}
 
 /* ---------- sections ---------- */
 section{padding:66px 0}
@@ -280,7 +245,7 @@ details > p{
 details > p strong{color:var(--ink);font-weight:700}
 
 /* ---------- closing ---------- */
-.closing{background:var(--primary);color:#fff;border-top:none;padding:66px 0}
+.closing{background:var(--ink);color:#fff;border-top:none;padding:66px 0}
 .closing h2{color:#fff}
 .closing .kicker{color:rgba(255,255,255,.86)}
 .closing .kicker::before{background:rgba(255,255,255,.86)}
@@ -295,19 +260,13 @@ footer p{max-width:none;margin:0}
 </head>
 <body>
 
+<div class="site"><div class="wrap"><a href="https://ryeoungkim.github.io/liaison/"><img src="data:image/png;base64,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" width="300" height="31" alt="Liaison inc. 株式会社リエゾン"></a></div></div>
 <header class="cover">
+  <svg class="bg" viewBox="0 0 31 31" fill="none" stroke="#a89926" stroke-width="4" aria-hidden="true"><path d="M17.5 4H27v10h-6.500a3 3 0 0 1-3-3z" fill="#fff" stroke="none"/><rect x="2" y="2" width="27" height="27" rx="5"/><path d="M15.500 2v9a5 5 0 0 0 5 5H29"/></svg>
   <div class="wrap">
-    <div class="brand">
-      <div class="mark">L</div>
-      <span>株式会社リエゾン</span>
-    </div>
-    <h1><em>CMS</em> 導入のご提案</h1>
+    <h1>CMSの仕組み</h1>
     <p class="cover-sub">事業の文脈をAIに渡し、日々の業務をAIとの対話に集約する</p>
     <p class="cover-lead">CMS（Context Management System）は、事業のあらゆる文脈 ── 顧客・案件・数字・検討の経緯・日々のやり取り ── を、AIがそのまま読める形に整える仕組みです。ツールを1つ増やすのではなく、AIと働くための土台をつくります。</p>
-    <div class="cover-meta">
-      <div><b>ご提案</b>株式会社リエゾン</div>
-      <div><b>作成</b>2026年9月</div>
-    </div>
   </div>
 </header>
 
