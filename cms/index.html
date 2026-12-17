@@ -1,0 +1,755 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="事業のあらゆる文脈を、AIがそのまま読める形に整える仕組み「CMS（Context Management System）」の解説。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="CMSの仕組み｜株式会社リエゾン">
+<meta property="og:description" content="事業のあらゆる文脈を、AIがそのまま読める形に整える仕組み「CMS（Context Management System）」の解説。">
+<meta property="og:url" content="https://ryeoungkim.github.io/liaison/cms/">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<title>CMSの仕組み</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&family=Noto+Sans+JP:wght@400;500;600;700;900&display=swap">
+<style>
+:root{
+  --ground:#EDEDEB;
+  --surface:#FFFFFF;
+  --surface-2:#F7F7F5;
+  --ink:#37352F;
+  --ink-2:#6B6B6B;
+  --ink-3:#9B9A97;
+  --rule:#EBEBEA;
+  --rule-strong:#DEDEDC;
+  --primary:#0F7B6C;
+  --primary-deep:#0B5A4F;
+  --primary-wash:#E6F4F1;
+  --primary-border:#C3E0DA;
+  --cover-grad:linear-gradient(150deg,#FFFFFF 0%,#F2F8F6 55%,#E6F4F1 100%);
+  --radius:10px;
+  --font:"Inter","Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif;
+  --wrap:840px;
+  --wide:1080px;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --ground:#191918;
+    --surface:#232322;
+    --surface-2:#2C2C2A;
+    --ink:#EDEDEB;
+    --ink-2:#ADACA8;
+    --ink-3:#8A8985;
+    --rule:#353533;
+    --rule-strong:#454542;
+    --primary:#4FBFA9;
+    --primary-deep:#BDEBE1;
+    --primary-wash:#12332E;
+    --primary-border:#245248;
+    --cover-grad:linear-gradient(150deg,#232322 0%,#1E2E2B 55%,#12332E 100%);
+  }
+}
+:root[data-theme="dark"]{
+  --ground:#191918;
+  --surface:#232322;
+  --surface-2:#2C2C2A;
+  --ink:#EDEDEB;
+  --ink-2:#ADACA8;
+  --ink-3:#8A8985;
+  --rule:#353533;
+  --rule-strong:#454542;
+  --primary:#4FBFA9;
+  --primary-deep:#BDEBE1;
+  --primary-wash:#12332E;
+  --primary-border:#245248;
+  --cover-grad:linear-gradient(150deg,#232322 0%,#1E2E2B 55%,#12332E 100%);
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0;background:var(--ground);color:var(--ink);
+  font-family:var(--font);font-size:16px;line-height:1.8;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 28px}
+.wide{max-width:var(--wide);margin:0 auto;padding:0 28px}
+
+/* ---------- cover ---------- */
+.cover{background:var(--cover-grad);border-bottom:1px solid var(--rule);padding:76px 0 68px}
+.brand{display:flex;align-items:center;gap:12px;margin-bottom:44px}
+.brand .mark{
+  width:44px;height:44px;border-radius:var(--radius);background:var(--primary);
+  color:#fff;font-size:21px;font-weight:700;letter-spacing:.02em;
+  display:flex;align-items:center;justify-content:center;flex:none;
+}
+.brand span{font-size:15px;font-weight:600;color:var(--ink-2)}
+.cover h1{
+  font-size:clamp(34px,5.6vw,54px);font-weight:900;letter-spacing:-.02em;
+  line-height:1.28;margin:0 0 16px;text-wrap:balance;
+}
+.cover h1 em{font-style:normal;color:var(--primary)}
+.cover-sub{
+  font-size:clamp(17px,2.2vw,20px);font-weight:600;color:var(--ink);
+  margin:0 0 26px;max-width:34em;line-height:1.65;
+}
+.cover-lead{font-size:16px;color:var(--ink-2);margin:0 0 44px;max-width:62ch;line-height:1.9}
+.cover-meta{display:flex;flex-wrap:wrap;gap:14px 40px;font-size:14px;color:var(--ink-2)}
+.cover-meta b{display:block;font-size:11.5px;font-weight:600;color:var(--ink-3);margin-bottom:2px;letter-spacing:.04em}
+
+/* ---------- sections ---------- */
+section{padding:66px 0}
+section + section{border-top:1px solid var(--rule)}
+.kicker{
+  display:inline-flex;align-items:center;gap:9px;
+  font-size:13px;font-weight:600;color:var(--primary);
+  letter-spacing:.06em;margin:0 0 12px;
+}
+.kicker::before{content:"";width:22px;height:2px;background:var(--primary);flex:none}
+h2{
+  font-size:clamp(25px,3.4vw,34px);font-weight:700;letter-spacing:-.015em;
+  line-height:1.45;margin:0 0 12px;text-wrap:balance;
+}
+h3{font-size:16.5px;font-weight:700;line-height:1.6;margin:0 0 8px;letter-spacing:-.005em}
+p{margin:0 0 18px;max-width:64ch}
+.dek{color:var(--ink-2);font-size:15.5px;margin-bottom:0}
+.fine{font-size:13px;color:var(--ink-2);line-height:1.85}
+
+/* takeaway bar (tricepied .pain-bar) */
+.tail{
+  margin-top:30px;padding:24px 28px;
+  background:var(--primary-wash);border:1px solid var(--primary-border);
+  border-radius:var(--radius);font-size:15.5px;line-height:1.85;
+}
+.tail p{margin:0 0 14px;max-width:none}
+.tail > :last-child{margin-bottom:0}
+.tail strong{font-weight:700;color:var(--primary-deep)}
+.tail h3{margin:0 0 12px;font-size:17px;font-weight:700}
+.tail .why{font-size:14.5px;line-height:1.85;color:var(--ink-2)}
+.tail .why b{color:var(--ink);font-weight:700}
+.tail ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:9px}
+.tail li{font-size:14px;line-height:1.8;padding-left:20px;position:relative}
+.tail li::before{
+  content:"";position:absolute;left:0;top:.66em;
+  width:7px;height:7px;background:var(--primary);border-radius:50%;
+}
+.tail li b{font-weight:700}
+
+/* ---------- generic card grid ---------- */
+.grid{display:grid;gap:14px;margin-top:28px}
+@media(min-width:720px){.grid.g2{grid-template-columns:1fr 1fr}}
+@media(min-width:820px){.grid.g3{grid-template-columns:repeat(3,1fr)}}
+.card{
+  background:var(--surface-2);border:1px solid var(--rule);border-radius:var(--radius);
+  padding:22px 24px;display:flex;flex-direction:column;gap:8px;
+}
+.card p{margin:0;font-size:14.5px;line-height:1.85;color:var(--ink-2);max-width:none}
+.card p strong{color:var(--ink);font-weight:600}
+.card h3{margin:0}
+.n-badge{
+  width:30px;height:30px;border-radius:7px;background:var(--primary-wash);color:var(--primary);
+  font-weight:700;font-size:13.5px;display:flex;align-items:center;justify-content:center;flex:none;
+}
+.chip{
+  align-self:flex-start;display:inline-block;font-size:11.5px;font-weight:600;
+  padding:3px 10px;border-radius:5px;background:var(--primary-wash);color:var(--primary);
+  letter-spacing:.02em;
+}
+
+/* ---------- figure ---------- */
+figure{
+  margin:30px 0 0;background:var(--surface);border:1px solid var(--rule);
+  border-radius:var(--radius);overflow:hidden;
+}
+.figbox{overflow-x:auto;padding:26px 24px 10px}
+figure svg{display:block;width:100%;min-width:640px;height:auto;color:var(--ink)}
+.dg-box{fill:none;stroke:currentColor;stroke-width:1.5}
+.dg-box-soft{fill:none;stroke:currentColor;stroke-width:1;opacity:.42}
+.dg-line{stroke:currentColor;stroke-width:1.5;fill:none}
+.dg-acc-box{fill:none;stroke:var(--primary);stroke-width:1.5}
+.dg-acc-line{stroke:var(--primary);stroke-width:1.5;fill:none}
+.dg-acc-t{fill:var(--primary)}
+.dg-panel{fill:var(--primary-wash);stroke:var(--primary);stroke-width:2}
+.dg-panel-t{fill:var(--primary-deep)}
+.dg-t{fill:currentColor}
+.dg-t-mute{fill:currentColor;opacity:.68}
+.dg-bar{fill:var(--primary)}
+.dg-head{fill:currentColor}
+.dg-head-acc{fill:var(--primary)}
+figcaption{
+  padding:14px 24px 18px;border-top:1px solid var(--rule);background:var(--surface-2);
+  font-size:13px;line-height:1.8;color:var(--ink-2);
+}
+
+/* ---------- phases ---------- */
+.phases{display:flex;flex-direction:column;gap:14px;margin-top:28px}
+.phase{
+  background:var(--surface);border:1px solid var(--rule);border-radius:var(--radius);
+  padding:24px 26px;display:grid;gap:16px;
+}
+@media(min-width:760px){.phase{grid-template-columns:52px 1fr;gap:20px}}
+.phase__n{
+  width:38px;height:38px;border-radius:9px;background:var(--primary);color:#fff;
+  font-size:15px;font-weight:700;display:flex;align-items:center;justify-content:center;flex:none;
+}
+.phase__b{display:flex;flex-direction:column;gap:12px}
+.say{
+  margin:0;font-size:15px;line-height:1.7;font-weight:600;
+  background:var(--primary-wash);border:1px solid var(--primary-border);
+  border-radius:8px;padding:13px 17px;color:var(--primary-deep);max-width:none;
+}
+.say::before{content:"「"}
+.say::after{content:"」"}
+.does{margin:0;font-size:15px;line-height:1.88;max-width:none}
+.does b{font-weight:700}
+.under{
+  margin:0;font-size:13.5px;line-height:1.8;color:var(--ink-2);
+  display:flex;gap:11px;align-items:baseline;max-width:none;
+}
+.under__l{
+  flex:none;font-size:11px;font-weight:600;padding:3px 9px;border-radius:5px;
+  background:var(--surface-2);border:1px solid var(--rule-strong);color:var(--ink-3);
+}
+
+/* ---------- merits ---------- */
+.merit__n{
+  font-size:11.5px;font-weight:700;color:var(--primary);letter-spacing:.08em;
+  display:block;margin-bottom:2px;
+}
+
+/* ---------- catalog ---------- */
+.cat__h{
+  font-size:14.5px;font-weight:700;margin:0 0 14px;
+  padding-bottom:10px;border-bottom:2px solid var(--primary);
+}
+.cat ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px}
+.cat li{font-size:14px;line-height:1.78;color:var(--ink-2);padding-left:19px;position:relative}
+.cat li::before{
+  content:"";position:absolute;left:0;top:.68em;
+  width:7px;height:7px;border:1.5px solid var(--primary);border-radius:50%;
+}
+.cat li b{color:var(--ink);font-weight:600}
+
+/* ---------- before/after ---------- */
+.tablewrap{
+  overflow-x:auto;margin-top:28px;border:1px solid var(--rule);
+  border-radius:var(--radius);background:var(--surface);
+}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:14px}
+th,td{text-align:left;padding:15px 20px;border-bottom:1px solid var(--rule);vertical-align:top;line-height:1.75}
+thead th{
+  font-size:11.5px;letter-spacing:.06em;color:var(--ink-3);font-weight:600;
+  background:var(--surface-2);
+}
+tbody tr:last-child td{border-bottom:none}
+td.scene{font-weight:700;color:var(--ink);white-space:nowrap}
+td.before{color:var(--ink-2)}
+td.after{color:var(--ink);font-weight:500}
+td.after::before{content:"→ ";color:var(--primary);font-weight:700}
+
+/* ---------- steps / setup ---------- */
+.step__n{font-size:11.5px;font-weight:700;letter-spacing:.1em;color:var(--primary)}
+.setup{
+  margin:22px 0 0;background:var(--surface);border:1px solid var(--rule);
+  border-radius:var(--radius);padding:22px 26px;display:grid;gap:14px;
+}
+@media(min-width:700px){.setup{grid-template-columns:1fr 1fr}}
+.setup div{display:flex;gap:14px;font-size:14.5px;line-height:1.7;align-items:baseline}
+.setup dt{flex:none;width:76px;font-size:11.5px;font-weight:600;color:var(--ink-3);letter-spacing:.04em}
+.setup dd{margin:0;color:var(--ink)}
+
+/* ---------- faq ---------- */
+.faq{margin-top:26px;display:flex;flex-direction:column;gap:10px}
+details{
+  background:var(--surface);border:1px solid var(--rule);border-radius:var(--radius);
+  overflow:hidden;
+}
+summary{
+  padding:18px 22px;cursor:pointer;font-weight:600;font-size:15px;line-height:1.7;
+  list-style:none;display:flex;gap:13px;align-items:baseline;
+}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"Q";font-size:13px;font-weight:700;color:var(--primary);flex:none}
+summary:hover{background:var(--surface-2)}
+summary:focus-visible{outline:2px solid var(--primary);outline-offset:-2px}
+details > p{
+  margin:0;padding:0 22px 20px 48px;font-size:14px;line-height:1.9;
+  color:var(--ink-2);max-width:none;
+}
+details > p strong{color:var(--ink);font-weight:700}
+
+/* ---------- closing ---------- */
+.closing{background:var(--primary);color:#fff;border-top:none;padding:66px 0}
+.closing h2{color:#fff}
+.closing .kicker{color:rgba(255,255,255,.86)}
+.closing .kicker::before{background:rgba(255,255,255,.86)}
+.closing p{color:rgba(255,255,255,.86);max-width:60ch}
+.closing .fine{color:rgba(255,255,255,.66);margin-top:24px}
+
+footer{padding:32px 0 54px;font-size:12.5px;color:var(--ink-3);line-height:1.9}
+footer p{max-width:none;margin:0}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="cover">
+  <div class="wrap">
+    <div class="brand">
+      <div class="mark">L</div>
+      <span>株式会社リエゾン</span>
+    </div>
+    <h1><em>CMS</em> 導入のご提案</h1>
+    <p class="cover-sub">事業の文脈をAIに渡し、日々の業務をAIとの対話に集約する</p>
+    <p class="cover-lead">CMS（Context Management System）は、事業のあらゆる文脈 ── 顧客・案件・数字・検討の経緯・日々のやり取り ── を、AIがそのまま読める形に整える仕組みです。ツールを1つ増やすのではなく、AIと働くための土台をつくります。</p>
+    <div class="cover-meta">
+      <div><b>ご提案</b>株式会社リエゾン</div>
+      <div><b>作成</b>2026年9月</div>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <p class="kicker">課題</p>
+    <h2>AIを入れたのに、仕事が減らない</h2>
+    <p class="dek">多くの会社で、AIの使い方はここで止まっています。</p>
+    <div class="grid g3">
+      <div class="card">
+        <div class="n-badge">1</div>
+        <p>チャットの打ち返しと、簡単な資料づくり・画像生成くらいにとどまっている。</p>
+      </div>
+      <div class="card">
+        <div class="n-badge">2</div>
+        <p>毎回ゼロから「うちの会社はこういう事業で、いまこういう状況で……」と説明してからでないと、使いものになる答えが返ってこない。</p>
+      </div>
+      <div class="card">
+        <div class="n-badge">3</div>
+        <p>データが Drive・メール・チャット・Excel・そして人の頭の中に散らばっていて、そもそもAIに渡せる状態にない。</p>
+      </div>
+    </div>
+    <div class="tail">
+      <p>原因はAIの性能ではありません。いまのAIは十分に賢い。足りていないのは、<strong>その賢さを向ける先の文脈</strong>です。CMSがやるのは、この文脈を一度きちんと整え、あとは日々の仕事のなかで自動的に更新されていく状態をつくることです。</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wide">
+    <p class="kicker">全体像</p>
+    <h2>CMSの構造</h2>
+    <p class="dek">4つの部分でできています。中心にAIがいて、その振る舞いを<strong>ルール</strong>が決め、<strong>ストック情報</strong>を参照し、<strong>フロー情報</strong>を受け取る。</p>
+
+    <figure>
+      <div class="figbox">
+        <svg viewBox="0 0 1000 620" role="img" aria-label="CMSの構造図。ルール層がAIレイヤーの振る舞いを規定し、AIレイヤーはフロー情報を取り込み、ストック情報3層から参照し作業結果を書き戻して、アウトプットを出す。">
+          <defs>
+            <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path class="dg-head" d="M0,0 L10,5 L0,10 z"/>
+            </marker>
+            <marker id="ahp" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path class="dg-head-acc" d="M0,0 L10,5 L0,10 z"/>
+            </marker>
+          </defs>
+
+          <rect class="dg-acc-box" x="290" y="18" width="420" height="74" rx="8"/>
+          <text class="dg-acc-t" x="500" y="46" text-anchor="middle" font-size="14" font-weight="700">ルール層</text>
+          <text class="dg-t-mute" x="500" y="70" text-anchor="middle" font-size="12">AIがどう振る舞うかを書いた文書群</text>
+          <line class="dg-acc-line" x1="500" y1="92" x2="500" y2="156" marker-end="url(#ahp)"/>
+          <text class="dg-acc-t" x="512" y="128" font-size="11.5">振る舞いを規定</text>
+
+          <text class="dg-t" x="30" y="182" font-size="12.5" font-weight="700">フロー情報</text>
+          <text class="dg-t-mute" x="30" y="200" font-size="11">日々入ってくるもの</text>
+          <rect class="dg-box-soft" x="30" y="214" width="170" height="46" rx="7"/>
+          <text class="dg-t" x="115" y="242" text-anchor="middle" font-size="12.5">メール</text>
+          <rect class="dg-box-soft" x="30" y="268" width="170" height="46" rx="7"/>
+          <text class="dg-t" x="115" y="296" text-anchor="middle" font-size="12.5">チャット・LINE</text>
+          <rect class="dg-box-soft" x="30" y="322" width="170" height="46" rx="7"/>
+          <text class="dg-t" x="115" y="350" text-anchor="middle" font-size="12.5">会議の録画</text>
+          <rect class="dg-box-soft" x="30" y="376" width="170" height="46" rx="7"/>
+          <text class="dg-t" x="115" y="404" text-anchor="middle" font-size="12.5">メモ・記事・写真</text>
+          <line class="dg-line" x1="200" y1="318" x2="286" y2="318" marker-end="url(#ah)"/>
+          <text class="dg-t-mute" x="243" y="308" text-anchor="middle" font-size="11.5">取り込む</text>
+
+          <rect class="dg-panel" x="290" y="156" width="420" height="324" rx="10"/>
+          <text class="dg-panel-t" x="500" y="192" text-anchor="middle" font-size="15" font-weight="700">AIレイヤー</text>
+          <line class="dg-acc-line" x1="330" y1="210" x2="670" y2="210" stroke-width="1" opacity=".4"/>
+          <text class="dg-panel-t" x="330" y="248" font-size="12.5">・入ってきた情報を判断して、やることにする</text>
+          <text class="dg-panel-t" x="330" y="286" font-size="12.5">・調べる・数字を出す・書く・資料にする</text>
+          <text class="dg-panel-t" x="330" y="324" font-size="12.5">・既存のSaaSを読み書きする</text>
+          <text class="dg-panel-t" x="330" y="362" font-size="12.5">・やった作業のログを残す</text>
+          <text class="dg-panel-t" x="330" y="400" font-size="12.5">・判断が要ることは、人に聞き返す</text>
+          <text class="dg-panel-t" x="330" y="446" font-size="11.5" opacity=".8">作業の入口と出口が、ここ1つに集まる</text>
+
+          <text class="dg-t" x="790" y="182" font-size="12.5" font-weight="700">ストック情報</text>
+          <text class="dg-t-mute" x="790" y="200" font-size="11">溜まっていくもの</text>
+          <rect class="dg-box" x="790" y="214" width="180" height="74" rx="7"/>
+          <text class="dg-t" x="880" y="243" text-anchor="middle" font-size="12.5" font-weight="700">ローカルの .md ファイル</text>
+          <text class="dg-t-mute" x="880" y="266" text-anchor="middle" font-size="11">事業の全体像を置く場所</text>
+          <rect class="dg-box-soft" x="790" y="300" width="180" height="60" rx="7"/>
+          <text class="dg-t" x="880" y="325" text-anchor="middle" font-size="12.5">Notion</text>
+          <text class="dg-t-mute" x="880" y="345" text-anchor="middle" font-size="11">チームで使う情報</text>
+          <rect class="dg-box-soft" x="790" y="372" width="180" height="60" rx="7"/>
+          <text class="dg-t" x="880" y="397" text-anchor="middle" font-size="12.5">Drive・SaaS</text>
+          <text class="dg-t-mute" x="880" y="417" text-anchor="middle" font-size="11">資料と数字の原本</text>
+
+          <line class="dg-line" x1="786" y1="286" x2="714" y2="286" marker-end="url(#ah)"/>
+          <text class="dg-t-mute" x="750" y="276" text-anchor="middle" font-size="11.5">参照する</text>
+          <line class="dg-line" x1="714" y1="350" x2="786" y2="350" marker-end="url(#ah)"/>
+          <text class="dg-t-mute" x="750" y="340" text-anchor="middle" font-size="11.5">書き戻す</text>
+
+          <line class="dg-line" x1="500" y1="480" x2="500" y2="530" marker-end="url(#ah)"/>
+          <rect class="dg-box" x="290" y="532" width="420" height="62" rx="8"/>
+          <text class="dg-t" x="500" y="558" text-anchor="middle" font-size="13" font-weight="700">アウトプット</text>
+          <text class="dg-t-mute" x="500" y="580" text-anchor="middle" font-size="11.5">タスク・議事録・返信案・数字・資料</text>
+        </svg>
+      </div>
+      <figcaption>ストック情報への「書き戻す」矢印が、この仕組みの要です。作業をすればするほど事業の全体像が更新されるため、参照される文脈が古びません。</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="kicker">構成要素</p>
+    <h2>それぞれが、何をしているか</h2>
+    <div class="grid g2">
+      <article class="card">
+        <span class="chip">ストックの中心</span>
+        <h3>ローカルの .md ファイル（Markdownファイル）</h3>
+        <p>お手元のPCのローカル環境に、<strong>構造化されたテキストファイル</strong>で事業の全体像を置きます。人が読める形だからAIも読める。どのAIツールでも読めますし、いつでも中身ごと持ち出せます。</p>
+      </article>
+      <article class="card">
+        <span class="chip">振る舞いの定義</span>
+        <h3>ルール層</h3>
+        <p>AIがどう動くかを書いた文書群です。どこに何を置くか、AIが触ってよい範囲と人が決める範囲、情報が入ってきたときの処理手順。<strong>毎回プロンプトを書くのではなく、一度決めたルールを常に参照させます</strong>。</p>
+      </article>
+      <article class="card">
+        <span class="chip">既存資産</span>
+        <h3>いま使っているツール</h3>
+        <p>Notion・Drive・Slack・メールなどのツールを<strong>置き換える必要がありません</strong>。ローカルの .md ファイルの側に「どこに何があるか」を持たせ、必要なときに読みに行く形にします。いまの業務のやり方を壊さずに、AIから触れる状態にするということです。</p>
+      </article>
+      <article class="card">
+        <span class="chip">実行</span>
+        <h3>AIレイヤー</h3>
+        <p>入ってきた情報を判断してやることに変え、調べ、数字を出し、書き、既存のSaaSを読み書きします。ポイントは<strong>作業の入口と出口が1つに集まる</strong>こと。ツールを行き来しないので、前の作業の文脈が次の作業に効きます。</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wide">
+    <p class="kicker">実際の仕事の流れ</p>
+    <h2>事業計画を1本つくるまで</h2>
+    <p class="dek">いちばん分かりやすいのは、まとまった頭脳労働を最初から最後まで追うことです。ブレストから資料化まで、4つの工程を見ていきます。</p>
+
+    <div class="phases">
+      <article class="phase">
+        <div class="phase__n">1</div>
+        <div class="phase__b">
+          <h3>ブレストする</h3>
+          <p class="say">新規事業として〇〇を考えている。壁打ちに付き合ってほしい</p>
+          <p class="does">既存事業の状況・過去の検討・数字を<b>すでに知っている状態</b>で返してきます。前提の説明は要りません。「2年前に近い検討をしていて、そのとき見送った理由はこうでした」と、過去の判断まで持ってきます。</p>
+          <p class="under"><span class="under__l">裏側</span><span>ローカルの .md ファイルにある事業の全体像・過去の検討ログ・意思決定の記録を横断して読んでいる。</span></p>
+        </div>
+      </article>
+
+      <article class="phase">
+        <div class="phase__n">2</div>
+        <div class="phase__b">
+          <h3>調べる</h3>
+          <p class="say">市場規模と競合を調べて。うちの既存資料にあるものは、それも突き合わせて</p>
+          <p class="does">Webの調査と、社内にすでにある資料を突き合わせて返します。<b>出典が付いて返る</b>ので、どこまでが調べたことでどこからが推定かが分かります。前の工程で話した論点に沿って調べるため、汎用の市場レポートより粒度が合います。</p>
+          <p class="under"><span class="under__l">裏側</span><span>Web検索に加えて、Drive・Notion にある既存資料を横断検索。①で確定した論点をそのまま検索条件として使っている。</span></p>
+        </div>
+      </article>
+
+      <article class="phase">
+        <div class="phase__n">3</div>
+        <div class="phase__b">
+          <h3>数字をつくる</h3>
+          <p class="say">これで3年分の収支を引いて。前提はさっき話した数字で</p>
+          <p class="does">スプレッドシートに<b>直接書き込みます</b>。「さっき話した数字」が通じるので、前提を並べ直す手間がありません。前提を変えれば引き直しますし、なぜその前提を置いたかも一緒に残ります。</p>
+          <p class="under"><span class="under__l">裏側</span><span>スプレッドシートへ書き込み。置いた前提条件は .md ファイル側にも残るので、3ヶ月後に「この数字の根拠は何だったか」を追える。</span></p>
+        </div>
+      </article>
+
+      <article class="phase">
+        <div class="phase__n">4</div>
+        <div class="phase__b">
+          <h3>資料にする</h3>
+          <p class="say">役員会用に資料にして。いつものフォーマットで</p>
+          <p class="does">①〜③の検討の経緯・数字・出典をすべて踏まえた資料が出てきます。<b>ゼロから作り直す工程が消えます</b>。過去の資料のフォーマットも参照するので、体裁を指示し直す必要もありません。</p>
+          <p class="under"><span class="under__l">裏側</span><span>この一連の検討ログと、③で書いた数字と、過去に作った同種の資料の構成を参照している。</span></p>
+        </div>
+      </article>
+    </div>
+
+    <figure>
+      <div class="figbox">
+        <svg viewBox="0 0 1000 300" role="img" aria-label="4工程で文脈が積み上がる図。①の結論は②③④から、②の調査結果は③④から、③の数字は④から参照できるため、後の工程ほど参照できる文脈が厚くなる。">
+          <defs>
+            <marker id="ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path class="dg-head" d="M0,0 L10,5 L0,10 z"/>
+            </marker>
+          </defs>
+
+          <rect class="dg-box" x="30" y="26" width="210" height="58" rx="8"/>
+          <text class="dg-t" x="135" y="52" text-anchor="middle" font-size="12.5" font-weight="700">① ブレスト</text>
+          <text class="dg-t-mute" x="135" y="72" text-anchor="middle" font-size="11">論点を決める</text>
+          <rect class="dg-box" x="270" y="26" width="210" height="58" rx="8"/>
+          <text class="dg-t" x="375" y="52" text-anchor="middle" font-size="12.5" font-weight="700">② 調査</text>
+          <text class="dg-t-mute" x="375" y="72" text-anchor="middle" font-size="11">事実を集める</text>
+          <rect class="dg-box" x="510" y="26" width="210" height="58" rx="8"/>
+          <text class="dg-t" x="615" y="52" text-anchor="middle" font-size="12.5" font-weight="700">③ 数字づくり</text>
+          <text class="dg-t-mute" x="615" y="72" text-anchor="middle" font-size="11">前提を置いて引く</text>
+          <rect class="dg-box" x="750" y="26" width="210" height="58" rx="8"/>
+          <text class="dg-t" x="855" y="52" text-anchor="middle" font-size="12.5" font-weight="700">④ 資料化</text>
+          <text class="dg-t-mute" x="855" y="72" text-anchor="middle" font-size="11">まとめる</text>
+
+          <line class="dg-line" x1="240" y1="55" x2="266" y2="55" marker-end="url(#ah2)"/>
+          <line class="dg-line" x1="480" y1="55" x2="506" y2="55" marker-end="url(#ah2)"/>
+          <line class="dg-line" x1="720" y1="55" x2="746" y2="55" marker-end="url(#ah2)"/>
+
+          <text class="dg-acc-t" x="30" y="132" font-size="11.5" font-weight="700">後の工程から参照できる文脈</text>
+          <rect class="dg-bar" x="30" y="146" width="930" height="26" rx="5" opacity=".18"/>
+          <text class="dg-t" x="42" y="164" font-size="11.5">①で決めた論点と、見送った案とその理由</text>
+          <rect class="dg-bar" x="270" y="180" width="690" height="26" rx="5" opacity=".28"/>
+          <text class="dg-t" x="282" y="198" font-size="11.5">②で集めた事実と出典</text>
+          <rect class="dg-bar" x="510" y="214" width="450" height="26" rx="5" opacity=".38"/>
+          <text class="dg-t" x="522" y="232" font-size="11.5">③で置いた前提と、引いた数字</text>
+          <rect class="dg-bar" x="750" y="248" width="210" height="26" rx="5" opacity=".48"/>
+          <text class="dg-t" x="762" y="266" font-size="11.5">④の成果物</text>
+        </svg>
+      </div>
+      <figcaption>後の工程ほど、参照できる文脈が厚くなります。④で「ゼロから資料を作る」が起きないのはこのためです。</figcaption>
+    </figure>
+
+    <div class="tail">
+      <h3>作業は、AIとの対話に集約します</h3>
+      <p>この4工程で、<strong>別々のツールを開いていません</strong>。スプレッドシートを開いて数字を作り、それを見ながら資料ソフトで清書し、チャットで共有する ── その往復が起きません。ソフトを操作するのではなく、言葉で頼む。作業の入口をAIとの対話ひとつにまとめる、というのがCMSの前提です。</p>
+      <p class="why"><b>なぜ集約するのか</b>　ツールを渡り歩くと、どのツールにも文脈が残らないからです。その数字を置いた理由はスプレッドシートに書かれず、なぜその構成にしたかは資料に残らない。結果、次の工程でまた一から説明することになります。入口を1つにまとめれば、前の工程がそのまま次の前提になります。</p>
+      <ul>
+        <li><b>説明し直しが要らない</b>　「さっきの数字で」がそのまま通じる</li>
+        <li><b>やったことが1か所に残る</b>　あとから探す先が分散しない</li>
+        <li><b>ツールの習熟が要らない</b>　操作を覚えるのではなく、言葉で頼む</li>
+        <li><b>人によるやり方の差が出にくい</b>　同じ入口・同じルールの上で動く</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wide">
+    <p class="kicker">効いてくる理由</p>
+    <h2>ログが残る、ということ</h2>
+    <p class="dek">作業をAI経由で行うと、副産物として作業ログが自動的に残ります。狙って記録するのではなく、仕事をした結果として残る。ここから4つのことが起きます。</p>
+
+    <figure>
+      <div class="figbox">
+        <svg viewBox="0 0 940 250" role="img" aria-label="ログの循環図。AI経由で作業するとログが残り、それが事業の全体像に書き戻され、次の作業はその上から始まる。">
+          <defs>
+            <marker id="ah3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path class="dg-head" d="M0,0 L10,5 L0,10 z"/>
+            </marker>
+            <marker id="ah3a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path class="dg-head-acc" d="M0,0 L10,5 L0,10 z"/>
+            </marker>
+          </defs>
+          <rect class="dg-box" x="30" y="30" width="250" height="76" rx="8"/>
+          <text class="dg-t" x="155" y="62" text-anchor="middle" font-size="13" font-weight="700">AI経由で作業する</text>
+          <text class="dg-t-mute" x="155" y="84" text-anchor="middle" font-size="11">調べる・書く・数字を出す</text>
+
+          <rect class="dg-box" x="345" y="30" width="250" height="76" rx="8"/>
+          <text class="dg-t" x="470" y="62" text-anchor="middle" font-size="13" font-weight="700">作業ログが残る</text>
+          <text class="dg-t-mute" x="470" y="84" text-anchor="middle" font-size="11">手順・判断・検討の経緯</text>
+
+          <rect class="dg-panel" x="660" y="30" width="250" height="76" rx="8" stroke-width="1.5"/>
+          <text class="dg-panel-t" x="785" y="62" text-anchor="middle" font-size="13" font-weight="700">全体像が更新される</text>
+          <text class="dg-panel-t" x="785" y="84" text-anchor="middle" font-size="11" opacity=".85">.md ファイルに書き戻される</text>
+
+          <line class="dg-line" x1="280" y1="68" x2="341" y2="68" marker-end="url(#ah3)"/>
+          <line class="dg-line" x1="595" y1="68" x2="656" y2="68" marker-end="url(#ah3)"/>
+
+          <path class="dg-acc-line" d="M785,106 L785,178 L155,178 L155,110" stroke-dasharray="5 4" marker-end="url(#ah3a)"/>
+          <text class="dg-acc-t" x="470" y="200" text-anchor="middle" font-size="12" font-weight="600">次の作業は、その上から始まる</text>
+          <text class="dg-t-mute" x="470" y="224" text-anchor="middle" font-size="11">＝ 探し直す・思い出す工程が要らない</text>
+        </svg>
+      </div>
+      <figcaption>記録のために手を動かすのではなく、仕事をした結果としてログが残る。この一周が回り続けることが、下の4つの前提になっています。</figcaption>
+    </figure>
+
+    <div class="grid g2">
+      <article class="card">
+        <span class="merit__n">MERIT 1</span>
+        <h3>明日から、続きがすぐできる</h3>
+        <p>「あの資料どこだっけ」「どこまでやったんだっけ」を思い出す時間が消えます。前回の続きが、前回の文脈のまま立ち上がる。生産性がいちばん大きく変わるのはここです。</p>
+      </article>
+      <article class="card">
+        <span class="merit__n">MERIT 2</span>
+        <h3>仕事が可視化される</h3>
+        <p>誰が何をどこまでやったかが、報告を書かせなくても残ります。管理のために別途入力させる仕組みではなく、仕事そのものの副産物として出てきます。</p>
+      </article>
+      <article class="card">
+        <span class="merit__n">MERIT 3</span>
+        <h3>やり方が標準化される</h3>
+        <p>一度うまくいった手順は、そのまま次の型になります。ログはただの記録ではなく、ルール層に書き戻せば次からAIがその通りに動く。属人的な段取りが、会社の手順になります。</p>
+      </article>
+      <article class="card">
+        <span class="merit__n">MERIT 4</span>
+        <h3>誰にでも引き継げる</h3>
+        <p>結果だけでなく検討の経緯ごと残るので、「なぜそう決めたか」まで渡せます。担当が変わっても、後任は文脈を引き継いだAIと一緒に仕事を再開できます。</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="kicker">できること</p>
+    <h2>日々の業務では、こうなります</h2>
+    <div class="grid g2">
+      <div class="card cat">
+        <p class="cat__h">情報が勝手に整う</p>
+        <ul>
+          <li><b>メール・チャットの自動取り込み</b>／届いた情報を読み、対応が要るものと要らないものを仕分ける</li>
+          <li><b>会議・メモ・資料の一元蓄積</b>／会議の録画も、音声メモも、Webの記事も同じ場所に溜まる</li>
+          <li><b>どこに何があるかをAIが把握</b>／探す時間がゼロに近づく</li>
+        </ul>
+      </div>
+      <div class="card cat">
+        <p class="cat__h">やることが自動で立つ</p>
+        <ul>
+          <li><b>情報からタスクが起きる</b>／入ってきた連絡から「やるべきこと」を判断して立てる</li>
+          <li><b>朝のブリーフィング</b>／昨夜からの動きを読んだ上で、今日の優先順位が出社前に出ている</li>
+          <li><b>会議が終わった時点で議事録とタスク</b>／担当と期日の案まで付く</li>
+        </ul>
+      </div>
+      <div class="card cat">
+        <p class="cat__h">成果物まで出る</p>
+        <ul>
+          <li><b>返信案・議事録・商談準備</b>／判断が要るものだけが手元に残る</li>
+          <li><b>計画・調査・数字</b>／「計画立てて」で骨子まで、根拠つきで</li>
+          <li><b>既存SaaSへの反映</b>／会話の内容から、必要なものを既存システムに書き込む</li>
+        </ul>
+      </div>
+      <div class="card cat">
+        <p class="cat__h">会社の資産になる</p>
+        <ul>
+          <li><b>検討の経緯が残る</b>／結論だけでなく、なぜそうしたかが残る</li>
+          <li><b>判断基準を覚えていく</b>／使うほど、その会社らしい出し方に寄っていく</li>
+          <li><b>属人化が解ける</b>／担当が変わっても文脈ごと引き継げる</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wide">
+    <p class="kicker">対比</p>
+    <h2>変わるところ</h2>
+    <div class="tablewrap">
+      <table>
+        <thead>
+          <tr><th scope="col">場面</th><th scope="col">いま</th><th scope="col">CMS導入後</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="scene">朝いちばん</td><td class="before">メールとチャットを1時間かけて巡回する</td><td class="after">まとまったブリーフィングを5分確認して着手する</td></tr>
+          <tr><td class="scene">AIの使い方</td><td class="before">毎回「うちの会社は……」から説明する</td><td class="after">全部知っている前提で、いきなり本題に入れる</td></tr>
+          <tr><td class="scene">会議のあと</td><td class="before">議事録づくりとタスク展開が翌日以降になる</td><td class="after">終わった時点で要約とタスクができている</td></tr>
+          <tr><td class="scene">資料づくり</td><td class="before">過去の資料と数字を探すところから始める</td><td class="after">経緯と数字を踏まえた案が最初から出てくる</td></tr>
+          <tr><td class="scene">情報探し</td><td class="before">「あのファイルどこ？」を人に聞いて回る</td><td class="after">聞けば、場所ごと答えが返る</td></tr>
+          <tr><td class="scene">引き継ぎ</td><td class="before">頭の中にしかなく、担当が変わると失われる</td><td class="after">検討の経緯ごと残っていて、誰でも継げる</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="kicker">導入</p>
+    <h2>3〜6ヶ月、一緒に作ります</h2>
+    <p class="dek">完成品をお納めして終わり、という提供の仕方ではありません。御社の業務・ツール・人に合わせて作り込む必要があるためです。</p>
+    <div class="grid g3">
+      <article class="card">
+        <span class="step__n">STEP 1</span>
+        <h3>土台を立ち上げる</h3>
+        <p>ルールとフォルダ構成のパッケージをそのまま複製し、最初の環境を作ります。ここはゼロから設計しません。</p>
+      </article>
+      <article class="card">
+        <span class="step__n">STEP 2</span>
+        <h3>御社に合わせて作り込む</h3>
+        <p>どのツールから何を取ってくるか、どういう仕組みにしたいかを、実務を回しながら一緒に決めていきます。</p>
+      </article>
+      <article class="card">
+        <span class="step__n">STEP 3</span>
+        <h3>成果物を1つ作りきる</h3>
+        <p>営業管理など、具体的な業務が回っている状態をゴールに置きます。必要であれば専用の管理画面まで作ります。</p>
+      </article>
+    </div>
+    <dl class="setup">
+      <div><dt>期間</dt><dd>最低3ヶ月、推奨は6ヶ月</dd></div>
+      <div><dt>頻度</dt><dd>週1回</dd></div>
+      <div><dt>弊社体制</dt><dd>2名（システム構築まで行う場合はエンジニアを加えて3名）</dd></div>
+      <div><dt>御社側</dt><dd>実際に手を動かす方3名程度まで</dd></div>
+    </dl>
+    <p class="fine" style="margin-top:20px">費用は、体制と期間に応じた個別のお見積りになります。</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="kicker">FAQ</p>
+    <h2>よくある質問</h2>
+    <div class="faq">
+      <details open>
+        <summary>どれくらい生産性があがりますか？</summary>
+        <p>数値でのお約束はできません。AIはプログラムと違い、同じことを頼んでも毎回まったく同じ結果が返るわけではないため、動作保証・品質保証がしにくい性質があります。だからこそ売り切りではなく、3〜6ヶ月かけて御社の業務に合わせて調整していく形をとっています。実際に目指せるのは「この作業が何時間減った」「数人でやっていたことが1人で回るようになった」という形の変化です。</p>
+      </details>
+      <details>
+        <summary>会社の情報を外部に預けることになりますか</summary>
+        <p>いいえ。データは御社の環境（御社のPC・御社のDrive・御社のNotion）に置いたままです。どこかに丸ごとお預けいただく構成ではありません。</p>
+      </details>
+      <details>
+        <summary>支援期間が終わったら、使えなくなりますか</summary>
+        <p>使い続けられます。環境は御社の中に作るので、支援が終わった後もそのまま御社のものです。「1年間で一通り身についたので、ここからは自分たちで」というお客様もいらっしゃいます。</p>
+      </details>
+      <details>
+        <summary>いま使っている Notion や Drive などのツールから置き換えになりますか</summary>
+        <p>置き換えにはなりません。むしろ、いまの資産をそのまま活かして統合するための仕組みです。新しいツールに全部移し替えていただく必要はありません。</p>
+      </details>
+      <details>
+        <summary>エンジニアがいないと使えませんか</summary>
+        <p>いいえ。対象は事業部門の方です。コーディングのための仕組みではなく、AIが動きやすい土台を整えるものなので、日常的にPCで仕事をされている方であれば使えます。使い方の習得そのものを支援期間に含んでいます。</p>
+      </details>
+      <details>
+        <summary>「全部自動で回る」ようになりますか</summary>
+        <p>そうはなりません。作業はAIが担いますが、<strong>判断は人</strong>という分担で設計します。AIが出したものを人が最終確認する運用を前提にした方が、結果的にうまく回ります。</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="closing">
+  <div class="wrap">
+    <p class="kicker">次のステップ</p>
+    <h2>実際に動いている画面を、お見せします</h2>
+    <p>ここまでは構造の説明です。実際にどう使われているかは、動いている画面を見ていただくのがいちばん早いと思います。デモ用に作ったものではなく、日々の業務で動いているものをそのままお見せします。</p>
+    <p>あわせて、御社のどの業務から始めるのが良さそうか、その場で当てはめてご相談します。30分ほどお時間をいただければ十分です。</p>
+    <p class="fine">現在の導入先は限られており、第三者事例としてお出しできるものがまだ多くありません。その点も含めて率直にお話しします。</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>CMS（Context Management System）／ 株式会社リエゾン</p>
+  </div>
+</footer>
+
+</body>
+</html>
